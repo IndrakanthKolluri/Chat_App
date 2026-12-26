@@ -276,7 +276,8 @@ $("add-friend").onsubmit = async event => {
     openChat(friendId);
   } catch (error) {
     console.error(error);
-    $("friend-note").textContent = "Could not add that person. Check your Firebase database rules and try again.";
+    const code = error.code || "unknown error";
+    $("friend-note").textContent = `Could not add contact (${code}): ${error.message || "Please check Firebase setup and try again."}`;
   }
 };
 
