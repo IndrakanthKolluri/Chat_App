@@ -1,0 +1,58 @@
+{
+  "rules": {
+    "slots": {
+      ".read": "auth != null",
+      "a": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid && root.child('slots/b').val() !== auth.uid"
+      },
+      "b": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid && root.child('slots/a').val() !== auth.uid"
+      }
+    },
+    "users": {
+      ".read": "auth != null && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)"
+      }
+    },
+    "messages": {
+      ".read": "auth != null && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)",
+      "$id": {
+        ".write": "auth != null && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid) && !data.exists() && newData.child('from').val() === auth.uid",
+        ".validate": "newData.hasChildren(['from','text','at'])",
+        "from": {
+          ".validate": "newData.isString()"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+        },
+        "delivered": {
+          ".write": "auth != null && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid) && data.parent().exists() && data.parent().child('from').val() !== auth.uid",
+          ".validate": "newData.val() === true"
+        },
+        "read": {
+          ".write": "auth != null && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid) && data.parent().exists() && data.parent().child('from').val() !== auth.uid",
+          ".validate": "newData.val() === true"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "hidden": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)",
+        ".write": "auth != null && auth.uid === $uid && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)"
+      }
+    },
+    "cleared": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)",
+        ".write": "auth != null && auth.uid === $uid && (root.child('slots/a').val() === auth.uid || root.child('slots/b').val() === auth.uid)"
+      }
+    }
+  }
+}

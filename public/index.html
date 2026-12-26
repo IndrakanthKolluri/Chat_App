@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1f4e5a">
+<title>Just Us</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="gate">
+  <h1>Just Us</h1>
+  <p id="note">Connecting…</p>
+  <form id="join" hidden>
+    <input id="name" maxlength="24" placeholder="Your name" aria-label="Your name" required>
+    <button>Join chat</button>
+  </form>
+</section>
+<main id="chat" hidden>
+  <header>
+    <div><strong id="who">Waiting for the other person</strong><small id="status"></small></div>
+    <button id="menu" aria-label="Menu">⋮</button>
+    <button id="clear" hidden>Clear chat</button>
+  </header>
+  <ol id="list"></ol>
+  <form id="send">
+    <input id="text" maxlength="2000" placeholder="Message" aria-label="Message" autocomplete="off">
+    <button>Send</button>
+  </form>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
