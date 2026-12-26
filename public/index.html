@@ -13,22 +13,51 @@
 <section id="gate">
   <h1>Just Us</h1>
   <p id="note">Connecting…</p>
-  <form id="join" hidden>
-    <input id="name" maxlength="24" placeholder="Your name" aria-label="Your name" required>
-    <button>Join chat</button>
-  </form>
+  <section id="auth" hidden>
+    <h2 id="auth-title">Welcome back</h2>
+    <form id="auth-form">
+      <input id="auth-username" maxlength="24" placeholder="Username" aria-label="Username" autocomplete="username" required>
+      <input id="auth-password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+      <button id="auth-submit">Sign in</button>
+    </form>
+    <button id="auth-switch" class="link-button" type="button">New here? Create an account</button>
+  </section>
 </section>
-<main id="chat" hidden>
-  <header>
-    <div><strong id="who">Waiting for the other person</strong><small id="status"></small></div>
-    <button id="menu" aria-label="Menu">⋮</button>
-    <button id="clear" hidden>Clear chat</button>
-  </header>
-  <ol id="list"></ol>
-  <form id="send">
-    <input id="text" maxlength="2000" placeholder="Message" aria-label="Message" autocomplete="off">
-    <button>Send</button>
-  </form>
+<main id="app" hidden>
+  <aside id="sidebar">
+    <header class="side-header">
+      <div><strong>Just Us</strong><small id="my-name"></small></div>
+      <button id="sign-out" class="secondary">Sign out</button>
+    </header>
+    <form id="add-friend">
+      <label for="friend-username">Add someone by username</label>
+      <div class="add-row">
+        <input id="friend-username" maxlength="24" placeholder="Username" autocomplete="off" required>
+        <button aria-label="Add contact">Add</button>
+      </div>
+      <small id="friend-note" aria-live="polite"></small>
+    </form>
+    <h2>Contacts</h2>
+    <p id="empty-friends">No contacts yet. Add someone by their username.</p>
+    <nav id="friends" aria-label="Contacts"></nav>
+    <small id="connection"></small>
+  </aside>
+  <section id="chat" hidden>
+    <header>
+      <button id="back-to-contacts" class="secondary" aria-label="Back to contacts">←</button>
+      <div><strong id="chat-heading"></strong><small id="chat-presence"></small></div>
+      <button id="clear-chat" class="secondary">Clear for me</button>
+    </header>
+    <ol id="messages" aria-live="polite"></ol>
+    <form id="send">
+      <input id="message" maxlength="2000" placeholder="Message" aria-label="Message" autocomplete="off">
+      <button>Send</button>
+    </form>
+  </section>
+  <section id="welcome">
+    <h2>Private chats, just between you two.</h2>
+    <p>Add a contact, then choose them from your list to start chatting.</p>
+  </section>
 </main>
 <script type="module" src="app.js"></script>
 </body>

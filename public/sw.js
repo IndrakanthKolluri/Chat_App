@@ -1,5 +1,5 @@
 // Network first, so updates show up at once; the cache is only for offline opening.
-const CACHE = "justus-v1";
+const CACHE = "justus-v2";
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/", "style.css", "app.js", "config.js", "manifest.json", "icon-192.png"])));

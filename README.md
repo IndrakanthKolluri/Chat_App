@@ -1,32 +1,59 @@
-# Just Us: a chat for two
+# Just Us
 
-## 1. Set up Firebase (free Spark plan)
-1. Go to console.firebase.google.com and create a project.
-2. Build > Authentication > Get started > Sign-in method > enable **Anonymous**.
-3. Build > Realtime Database > Create database (pick the Singapore region if you are in Asia), locked mode.
-4. In the database's **Rules** tab, replace everything with the contents of `database.rules.json`, then Publish.
-5. Project settings > General > Your apps > Web (</>) > register. Copy the config values into `public/config.js`.
-   Make sure `databaseURL` is included (it is shown at the top of the Realtime Database page).
+Just Us is a private direct-messaging app. People create an account with a unique
+username and password, add contacts by username, and chat one-to-one. Contacts and
+online status are visible in the account's list; chat messages and read receipts
+are shared only with the two accounts in that conversation.
 
-## 2. Run locally (needs Node.js)
+## Firebase setup
+
+1. In Firebase Console, enable **Authentication > Sign-in method > Email/Password**.
+   The app uses Firebase Authentication for password storage and account sessions;
+   it does not store passwords in the Realtime Database. The email address is
+   generated internally from the username, so these accounts do not have email
+   verification or password recovery. Users need to remember their password.
+2. Create a **Realtime Database** (choose the Singapore region for Asia).
+3. Replace the Realtime Database rules with `database.rules.json` and publish them.
+   These rules require a signed-in Firebase account and limit chat data to its two
+   members; do not change the root rules to public read/write.
+4. In **Project settings > General > Your apps**, register a Web app and place its
+   configuration in `public/config.js`. Include the `databaseURL` shown on the
+   Realtime Database page.
+
+## Existing installation / migration
+
+The previous app used anonymous accounts and a fixed `slots` pair. That data is
+not migrated automatically to username accounts. If you have not created any
+accounts with the new version yet, remove the old `slots`, `messages`, `hidden`,
+and `cleared` data in Realtime Database. You may also remove the old `users` node
+only before anyone creates a new account. Do not remove `users` after new accounts
+exist.
+
+The old two anonymous users must each create a new account. Their old message
+history will not appear in the new direct-message conversations.
+
+## Run locally
+
+With Node.js installed:
+
     npm run dev
-Open http://localhost:3000 in a normal window and again in a private window, and join with two names.
 
-## 3. Deploy to Vercel
-Either run `npx vercel --prod` in this folder, or push it to GitHub and import it at vercel.com/new.
-Framework preset: **Other**. No build command. Output directory: `public`.
+Open http://localhost:3000 in two browsers, create separate accounts, and add
+the other person's username from the contacts panel.
 
-## 4. Before real use
-Your test users hold both places. In the Realtime Database **Data** tab, delete `slots`, `users`,
-`messages`, `hidden` and `cleared`. Then both people open the Vercel address, install the app and join.
+## Deploy to Vercel
 
-- Android: Chrome menu > Install app (or Add to Home screen).
-- iPhone: Safari Share > Add to Home Screen. Open from the icon, then enter your name.
+Run `npx vercel --prod`, or import the repository at vercel.com/new.
+Use framework preset **Other**, no build command, and `public` as the output
+directory.
 
-## New phone or cleared app data
-Delete only `slots` in the database. Both people reopen the app and enter their names again.
-Messages stay, but people who got a new ID will see old messages of their own on the left side,
-and their earlier deletes and clears no longer apply.
+## Account and data notes
 
-## Delete the whole history for both
-Delete `messages` in the Firebase console.
+- Usernames are 3–24 characters and may contain lowercase letters, numbers,
+  underscores, and hyphens. They are unique regardless of input capitalization.
+- The app uses Firebase Email/Password accounts with an internal generated email
+  address. If users need password recovery, add a real email field and implement
+  a verified-email/password-reset flow before relying on it for important data.
+- To delete a conversation's history, remove that pair's node under `chats` in
+  Realtime Database. To delete an account, remove its Firebase Authentication
+  user and its `users/{uid}` and `usernames/{username}` records.
