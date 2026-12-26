@@ -16,7 +16,7 @@ const note = text => { $("note").textContent = text; };
 const normalizedName = name => name.trim().toLowerCase();
 const emailFor = username => `${username}@accounts.justus.chat`;
 const pairId = (a, b) => [a, b].sort().join("/");
-const r = path => ref(db, path);
+const r = path => path ? ref(db, path) : ref(db);
 let db, auth, me, profile, activeChatId = "", activeFriendId = "";
 let messages = {}, hidden = {}, cleared = "", stopChat, stopApp = [];
 let authFlow = false;
