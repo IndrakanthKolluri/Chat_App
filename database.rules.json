@@ -11,7 +11,13 @@
     "users": {
       "$uid": {
         ".read": "auth != null",
-        ".write": "auth != null && auth.uid === $uid"
+        ".write": "auth != null && auth.uid === $uid",
+        "encryptionKey": {
+          ".validate": "!newData.exists() || (newData.hasChildren(['kty', 'crv', 'x', 'y']) && newData.child('kty').val() === 'EC' && newData.child('crv').val() === 'P-256' && newData.child('x').isString() && newData.child('x').val().length === 43 && newData.child('y').isString() && newData.child('y').val().length === 43)",
+          "$other": {
+            ".validate": "$other === 'kty' || $other === 'crv' || $other === 'x' || $other === 'y' || $other === 'key_ops' || $other === 'ext' || $other === 'alg' || $other === 'use'"
+          }
+        }
       }
     },
     "friends": {
@@ -29,15 +35,22 @@
           ".read": "auth != null && (auth.uid === $firstUid || auth.uid === $secondUid)",
           ".write": "auth != null && (auth.uid === $firstUid || auth.uid === $secondUid) && !data.exists() && newData.child('members').child($firstUid).val() === true && newData.child('members').child($secondUid).val() === true && newData.child('createdAt').isNumber()",
           "messages": {
+            ".write": "auth != null && (auth.uid === $firstUid || auth.uid === $secondUid) && root.child('chats').child($firstUid).child($secondUid).child('members').child(auth.uid).val() === true && !newData.exists()",
             ".read": "auth != null && (auth.uid === $firstUid || auth.uid === $secondUid) && root.child('chats').child($firstUid).child($secondUid).child('members').child(auth.uid).val() === true",
             "$messageId": {
-              ".write": "auth != null && (auth.uid === $firstUid || auth.uid === $secondUid) && root.child('chats').child($firstUid).child($secondUid).child('members').child(auth.uid).val() === true && !data.exists() && newData.child('from').val() === auth.uid",
-              ".validate": "newData.hasChildren(['from', 'text', 'at'])",
+              ".write": "auth != null && (auth.uid === $firstUid || auth.uid === $secondUid) && root.child('chats').child($firstUid).child($secondUid).child('members').child(auth.uid).val() === true && !data.exists() && newData.child('from').val() === auth.uid && newData.child('encrypted').val() === true && !newData.child('read').exists() && !newData.child('delivered').exists()",
+              ".validate": "newData.hasChildren(['from', 'ciphertext', 'iv', 'at', 'encrypted'])",
               "from": {
                 ".validate": "newData.isString()"
               },
-              "text": {
-                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+              "ciphertext": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12000"
+              },
+              "iv": {
+                ".validate": "newData.isString() && newData.val().length === 16"
+              },
+              "encrypted": {
+                ".validate": "newData.val() === true"
               },
               "at": {
                 ".validate": "newData.isNumber()"

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#1f4e5a">
+<meta name="theme-color" content="#f5f4ff">
 <title>Just Us</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -11,86 +11,168 @@
 </head>
 <body>
 <section id="gate">
-  <h1>Just Us</h1>
-  <p id="note">Connecting…</p>
-  <section id="auth" hidden>
-    <h2 id="auth-title">Welcome back</h2>
-    <form id="auth-form">
-      <input id="auth-username" maxlength="24" placeholder="Username" aria-label="Username" autocomplete="username" required>
-      <div class="password-field">
-        <input id="auth-password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
-        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
-        </button>
-      </div>
-      <button id="auth-submit">Sign in</button>
-    </form>
-    <button id="auth-switch" class="link-button" type="button">New here? Create an account</button>
-    <button id="reset-open" class="link-button" type="button">Change password</button>
-    <form id="reset-form" hidden>
-      <input id="reset-username" maxlength="24" placeholder="Username / ID" aria-label="Username or ID" autocomplete="username" required>
-      <div class="password-field">
-        <input id="reset-old-password" type="password" placeholder="Old password" aria-label="Old password" autocomplete="current-password" required>
-        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
-        </button>
-      </div>
-      <div class="password-field">
-        <input id="reset-new-password" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password" required>
-        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
-        </button>
-      </div>
-      <div class="password-field">
-        <input id="reset-confirm-password" type="password" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password" required>
-        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
-        </button>
-      </div>
-      <button id="reset-submit">Update password</button>
-      <button id="reset-cancel" class="link-button" type="button">Back to sign in</button>
-    </form>
-  </section>
+  <div class="gate-brand"><span class="brand-mark">✦</span> Just Us</div>
+  <div class="gate-card">
+    <div class="gate-intro">
+      <span class="eyebrow">A little space for your people</span>
+      <div class="gate-art" aria-hidden="true"><span>💬</span><span>✨</span><span>💛</span></div>
+      <h1>Good chats.<br>Just between you.</h1>
+      <p>Catch up, share a laugh, and keep your favorite conversations close.</p>
+    </div>
+    <div class="gate-auth">
+      <p id="note" aria-live="polite">Connecting…</p>
+      <section id="auth" hidden>
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-hint" class="form-hint">Sign in with your username and password.</p>
+        <form id="auth-form">
+          <label for="auth-username">Username</label>
+          <input id="auth-username" maxlength="24" placeholder="Your username" autocomplete="username" required>
+          <label for="auth-password">Password</label>
+          <div class="password-field">
+            <input id="auth-password" type="password" placeholder="Your password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+          <button id="auth-submit" class="primary-button">Sign in</button>
+        </form>
+        <button id="auth-switch" class="link-button" type="button">New here? Create an account</button>
+        <button id="reset-open" class="link-button" type="button">Change password</button>
+        <form id="reset-form" hidden>
+          <label for="reset-username">Username / ID</label>
+          <input id="reset-username" maxlength="24" placeholder="Your username" autocomplete="username" required>
+          <label for="reset-old-password">Old password</label>
+          <div class="password-field">
+            <input id="reset-old-password" type="password" placeholder="Old password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+          <label for="reset-new-password">New password</label>
+          <div class="password-field">
+            <input id="reset-new-password" type="password" placeholder="New password" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+          <label for="reset-confirm-password">Confirm new password</label>
+          <div class="password-field">
+            <input id="reset-confirm-password" type="password" placeholder="Confirm new password" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+          <button id="reset-submit" class="primary-button">Update password</button>
+          <button id="reset-cancel" class="link-button" type="button">Back to sign in</button>
+        </form>
+        <section id="key-reset" hidden>
+          <h2>Encryption key not found</h2>
+          <p id="key-reset-description" class="form-hint">This browser does not have the private key for this account. Old encrypted messages cannot be recovered.</p>
+          <p class="form-hint">You can erase all chat history for both people and create a new key for this device.</p>
+          <button id="key-reset-confirm" class="primary-button" type="button">Erase history & reset key</button>
+          <button id="key-reset-cancel" class="link-button" type="button">Sign out</button>
+        </section>
+      </section>
+    </div>
+  </div>
 </section>
+
 <main id="app" hidden>
   <aside id="sidebar">
     <header class="side-header">
-      <div><strong>Just Us</strong><small id="my-name"></small></div>
-      <div class="account-actions">
-        <button id="change-password" class="secondary">Password</button>
-        <button id="sign-out" class="secondary">Sign out</button>
-      </div>
+      <a class="brand" href="#" aria-label="Just Us home"><span class="brand-mark">✦</span><span>Just Us<small>your little corner</small></span></a>
+      <button id="profile-open" class="profile-button" type="button" aria-label="Open profile and notification settings">
+        <span id="profile-avatar" class="avatar avatar-self">J</span>
+        <span class="profile-name"><strong id="my-name"></strong><small>My profile</small></span>
+        <span class="profile-chevron" aria-hidden="true">⌄</span>
+      </button>
     </header>
     <form id="add-friend">
-      <label for="friend-username">Add someone by username</label>
+      <label for="friend-username">Find your people</label>
       <div class="add-row">
-        <input id="friend-username" maxlength="24" placeholder="Username" autocomplete="off" required>
-        <button aria-label="Add contact">Add</button>
+        <input id="friend-username" maxlength="24" placeholder="Add by username" autocomplete="off" required>
+        <button class="add-button" aria-label="Add contact">+</button>
       </div>
       <small id="friend-note" aria-live="polite"></small>
     </form>
-    <h2>Contacts</h2>
-    <p id="empty-friends">No contacts yet. Add someone by their username.</p>
-    <nav id="friends" aria-label="Contacts"></nav>
-    <small id="connection"></small>
+    <div class="section-heading"><h2>Messages</h2><span id="unread-total" class="total-badge" hidden></span></div>
+    <p id="empty-friends">Your people will show up here. Add a username to start a chat.</p>
+    <nav id="friends" aria-label="Contacts and unread messages"></nav>
+    <footer class="side-footer">
+      <span class="connection-dot" aria-hidden="true"></span>
+      <small id="connection">Connecting…</small>
+      <span class="footer-note">Made for your people <span aria-hidden="true">♥</span></span>
+    </footer>
   </aside>
+
   <section id="chat" hidden>
-    <header>
-      <button id="back-to-contacts" class="secondary" aria-label="Back to contacts">←</button>
-      <div><strong id="chat-heading"></strong><small id="chat-presence"><span id="chat-presence-dot" class="presence-dot"></span><span id="chat-presence-text"></span></small></div>
-      <button id="clear-chat" class="secondary">Clear for me</button>
+    <header class="chat-header">
+      <button id="back-to-contacts" class="icon-button" type="button" aria-label="Back to contacts">←</button>
+      <div class="chat-person">
+        <span id="chat-avatar" class="avatar">♡</span>
+        <div><strong id="chat-heading"></strong><small id="chat-presence"><span id="chat-presence-dot" class="presence-dot"></span><span id="chat-presence-text"></span></small></div>
+      </div>
+      <button id="security-open" class="security-pill" type="button"><span aria-hidden="true">🔒</span><span id="security-label">Checking keys</span></button>
+      <button id="clear-chat" class="quiet-button" type="button">Clear chat</button>
     </header>
+    <div id="chat-empty" class="chat-empty" hidden><span aria-hidden="true">👋</span><strong>Say hello!</strong><small>Your conversation starts here.</small></div>
     <ol id="messages" aria-live="polite"></ol>
+    <div id="emoji-picker" class="picker-panel" hidden aria-label="Emoji picker"></div>
+    <div id="sticker-picker" class="picker-panel sticker-panel" hidden aria-label="Sticker picker"></div>
     <form id="send">
-      <input id="message" maxlength="2000" placeholder="Message" aria-label="Message" autocomplete="off">
-      <button>Send</button>
+      <button id="emoji-toggle" class="composer-tool" type="button" aria-label="Choose emoji">☺</button>
+      <button id="sticker-toggle" class="composer-tool" type="button" aria-label="Choose sticker">✿</button>
+      <input id="message" maxlength="2000" placeholder="Write a message…" aria-label="Message" autocomplete="off">
+      <button class="send-button" aria-label="Send message">Send <span aria-hidden="true">➤</span></button>
     </form>
   </section>
+
   <section id="welcome">
-    <h2>Private chats, just between you two.</h2>
-    <p>Add a contact, then choose them from your list to start chatting.</p>
+    <div class="welcome-art" aria-hidden="true"><span>💌</span><span>✨</span><span>🧡</span></div>
+    <span class="eyebrow">Your conversations, all together</span>
+    <h2>Make someone’s day.</h2>
+    <p>Pick a person from your messages or add a friend to start a little conversation.</p>
   </section>
 </main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="profile-dialog" class="profile-dialog">
+  <div class="dialog-heading">
+    <div><span class="eyebrow">Your space</span><h2>Profile & settings</h2></div>
+    <button id="profile-close" class="icon-button dialog-close" type="button" aria-label="Close settings">×</button>
+  </div>
+  <div class="dialog-profile">
+    <span id="settings-avatar" class="avatar avatar-self">J</span>
+    <div><strong id="settings-name"></strong><small>Just you, being you.</small></div>
+  </div>
+  <label class="setting-row" for="notification-preference">
+    <span><strong>Notifications</strong><small>Choose how Just Us can get your attention.</small></span>
+    <select id="notification-preference">
+      <option value="in-app" selected>In-app only</option>
+      <option value="all">Browser + in-app</option>
+      <option value="off">Off</option>
+    </select>
+  </label>
+  <p id="notification-help" class="notification-help">Browser alerts work while Just Us is open. Closed-app push needs Firebase Cloud Messaging setup.</p>
+  <p id="settings-note" class="settings-note" aria-live="polite"></p>
+  <div class="dialog-actions">
+    <button id="change-password" class="quiet-button" type="button">Change password</button>
+    <button id="sign-out" class="danger-button" type="button">Sign out</button>
+  </div>
+</dialog>
+
+<dialog id="security-dialog" class="profile-dialog security-dialog">
+  <div class="dialog-heading">
+    <div><span class="eyebrow">End-to-end encryption</span><h2>Verify this chat</h2></div>
+    <button id="security-close" class="icon-button dialog-close" type="button" aria-label="Close verification">×</button>
+  </div>
+  <p id="security-state" class="security-state"></p>
+  <code id="security-fingerprint" class="fingerprint" hidden></code>
+  <p id="security-instructions" class="notification-help"></p>
+  <button id="security-verify" class="primary-button" type="button" hidden>I compared the code with my contact</button>
+</dialog>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>

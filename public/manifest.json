@@ -3,8 +3,8 @@
   "short_name": "Just Us",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1f4e5a",
-  "theme_color": "#1f4e5a",
+  "background_color": "#f5f4ff",
+  "theme_color": "#f5f4ff",
   "icons": [
     {
       "src": "icon-192.png",
