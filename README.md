@@ -11,7 +11,8 @@ are shared only with the two accounts in that conversation.
    The app uses Firebase Authentication for password storage and account sessions;
    it does not store passwords in the Realtime Database. The email address is
    generated internally from the username, so these accounts do not have email
-   verification or password recovery. Users need to remember their password.
+   verification or forgotten-password recovery. Users can change a password by
+   entering their username and old password, but must remember the old password.
 2. Create a **Realtime Database** (choose the Singapore region for Asia).
 3. Replace the Realtime Database rules with `database.rules.json` and publish them.
    These rules require a signed-in Firebase account and limit chat data to its two
@@ -52,8 +53,8 @@ directory.
 - Usernames are 3–24 characters and may contain lowercase letters, numbers,
   underscores, and hyphens. They are unique regardless of input capitalization.
 - The app uses Firebase Email/Password accounts with an internal generated email
-  address. If users need password recovery, add a real email field and implement
-  a verified-email/password-reset flow before relying on it for important data.
+  address. Password changes require the username and current password. Forgotten
+  passwords cannot be recovered without adding a real, verified email address.
 - To delete a conversation's history, remove that pair's node under `chats` in
   Realtime Database. To delete an account, remove its Firebase Authentication
   user and its `users/{uid}` and `usernames/{username}` records.

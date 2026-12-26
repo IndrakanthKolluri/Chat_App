@@ -12,14 +12,20 @@ button:disabled{opacity:.6;cursor:wait}
 #gate{min-height:100%;display:grid;place-content:center;gap:16px;text-align:center;padding:24px}
 #auth{width:min(360px,calc(100vw - 40px));display:grid;gap:14px}
 #auth h2{font-size:1.2rem}
-#auth-form{display:grid;gap:10px}
+#auth-form,#reset-form{display:grid;gap:10px}
 .link-button{background:transparent;color:var(--bar);text-decoration:underline}
 @media(prefers-color-scheme:dark){.link-button{color:#9ed5e3}}
+.password-field{position:relative}
+.password-field input{width:100%;padding-right:48px}
+.password-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);padding:8px;background:transparent;color:var(--dim);line-height:0}
+.password-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-toggle[aria-pressed="true"] .eye-slash{display:none}
 #app{height:100dvh;max-width:1100px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);background:var(--bg)}
 #sidebar{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-bottom:12px}
 header{display:flex;justify-content:space-between;align-items:center;background:var(--bar);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
 header small{display:block;opacity:.85;min-height:1.4em}
 .side-header{gap:8px}
+.account-actions{display:flex;gap:6px}
 .secondary{background:transparent;border:1px solid #ffffff80;padding:7px 12px}
 #add-friend{display:grid;gap:8px;padding:14px}
 #add-friend label{font-size:13px;font-weight:600}
@@ -32,6 +38,9 @@ header small{display:block;opacity:.85;min-height:1.4em}
 #friends{overflow:auto;display:grid;align-content:start}
 .friend{background:transparent;color:var(--ink);border-radius:0;text-align:left;display:grid;gap:2px;padding:11px 16px;border-bottom:1px solid var(--line)}
 .friend small{color:var(--dim)}
+.presence-dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;vertical-align:1px}
+.presence-dot.online{background:#20b26b}
+.presence-dot.offline{background:#e34b4b}
 .friend.selected{background:color-mix(in srgb,var(--bar) 15%,var(--bg))}
 #connection{color:var(--dim);padding:12px 14px 0;margin-top:auto}
 #chat{min-width:0;min-height:0;display:flex;flex-direction:column}

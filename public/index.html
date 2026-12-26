@@ -17,17 +17,49 @@
     <h2 id="auth-title">Welcome back</h2>
     <form id="auth-form">
       <input id="auth-username" maxlength="24" placeholder="Username" aria-label="Username" autocomplete="username" required>
-      <input id="auth-password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+      <div class="password-field">
+        <input id="auth-password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+        </button>
+      </div>
       <button id="auth-submit">Sign in</button>
     </form>
     <button id="auth-switch" class="link-button" type="button">New here? Create an account</button>
+    <button id="reset-open" class="link-button" type="button">Change password</button>
+    <form id="reset-form" hidden>
+      <input id="reset-username" maxlength="24" placeholder="Username / ID" aria-label="Username or ID" autocomplete="username" required>
+      <div class="password-field">
+        <input id="reset-old-password" type="password" placeholder="Old password" aria-label="Old password" autocomplete="current-password" required>
+        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+        </button>
+      </div>
+      <div class="password-field">
+        <input id="reset-new-password" type="password" placeholder="New password" aria-label="New password" autocomplete="new-password" required>
+        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+        </button>
+      </div>
+      <div class="password-field">
+        <input id="reset-confirm-password" type="password" placeholder="Confirm new password" aria-label="Confirm new password" autocomplete="new-password" required>
+        <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+        </button>
+      </div>
+      <button id="reset-submit">Update password</button>
+      <button id="reset-cancel" class="link-button" type="button">Back to sign in</button>
+    </form>
   </section>
 </section>
 <main id="app" hidden>
   <aside id="sidebar">
     <header class="side-header">
       <div><strong>Just Us</strong><small id="my-name"></small></div>
-      <button id="sign-out" class="secondary">Sign out</button>
+      <div class="account-actions">
+        <button id="change-password" class="secondary">Password</button>
+        <button id="sign-out" class="secondary">Sign out</button>
+      </div>
     </header>
     <form id="add-friend">
       <label for="friend-username">Add someone by username</label>
@@ -45,7 +77,7 @@
   <section id="chat" hidden>
     <header>
       <button id="back-to-contacts" class="secondary" aria-label="Back to contacts">←</button>
-      <div><strong id="chat-heading"></strong><small id="chat-presence"></small></div>
+      <div><strong id="chat-heading"></strong><small id="chat-presence"><span id="chat-presence-dot" class="presence-dot"></span><span id="chat-presence-text"></span></small></div>
       <button id="clear-chat" class="secondary">Clear for me</button>
     </header>
     <ol id="messages" aria-live="polite"></ol>

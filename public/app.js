@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  signOut, onAuthStateChanged
+  signOut, onAuthStateChanged, updatePassword
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getDatabase, ref, get, set, update, push, remove, onValue, onDisconnect,
@@ -23,6 +23,7 @@ let authFlow = false;
 const pending = new Set();
 const friendProfiles = new Map();
 const stopFriendProfiles = new Map();
+let openResetAfterSignOut = false;
 const fail = error => {
   console.error(error);
   note("Could not connect: " + error.message + ". Check Firebase setup and internet.");
@@ -39,6 +40,10 @@ if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "PASTE_HERE") {
     if (!user) {
       stopSession();
       showGate();
+      if (openResetAfterSignOut) {
+        openResetAfterSignOut = false;
+        showResetForm(true);
+      }
       return;
     }
     try {
@@ -61,7 +66,18 @@ function showGate() {
   $("app").hidden = true;
   $("auth").hidden = false;
   $("auth-form").hidden = false;
-  $("note").textContent = "Sign in or create your account.";
+  $("auth-switch").hidden = false;
+  $("reset-open").hidden = false;
+  $("reset-form").hidden = true;
+  for (const id of ["reset-old-password", "reset-new-password", "reset-confirm-password"]) {
+    const input = $(id);
+    input.value = "";
+    input.type = "password";
+    const toggle = input.parentElement.querySelector(".password-toggle");
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.setAttribute("aria-label", "Show password");
+  }
+  setAuthMode(false);
 }
 
 let creatingAccount = false;
@@ -85,7 +101,73 @@ function authError(error) {
   return error.message || "Authentication failed. Please try again.";
 }
 
+function showResetForm(show) {
+  if (!show) setAuthMode(false);
+  $("auth-form").hidden = show;
+  $("auth-switch").hidden = show;
+  $("reset-open").hidden = show;
+  if (show) {
+    $("reset-form").hidden = false;
+    $("auth-title").textContent = "Change your password";
+    $("reset-username").value = (profile && profile.username) || $("auth-username").value;
+    note("Enter your username and old password, then choose a new password.");
+  } else {
+    $("reset-form").hidden = true;
+  }
+}
+
+document.querySelectorAll(".password-toggle").forEach(button => {
+  button.onclick = () => {
+    const input = button.parentElement.querySelector("input");
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    button.setAttribute("aria-pressed", String(visible));
+    button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+  };
+});
+
 $("auth-switch").onclick = () => setAuthMode(!creatingAccount);
+$("reset-open").onclick = () => showResetForm(true);
+$("reset-cancel").onclick = () => showResetForm(false);
+$("reset-form").onsubmit = async event => {
+  event.preventDefault();
+  const username = normalizedName($("reset-username").value);
+  const oldPassword = $("reset-old-password").value;
+  const newPassword = $("reset-new-password").value;
+  if (!/^[a-z0-9_-]{3,24}$/.test(username)) {
+    note("Username must be 3–24 characters: letters, numbers, _ or -.");
+    return;
+  }
+  if (newPassword.length < 6) {
+    note("New password must be at least 6 characters.");
+    return;
+  }
+  if (newPassword !== $("reset-confirm-password").value) {
+    note("The new passwords do not match.");
+    return;
+  }
+  if (newPassword === oldPassword) {
+    note("Choose a new password different from your old password.");
+    return;
+  }
+  $("reset-submit").disabled = true;
+  authFlow = true;
+  let credential;
+  try {
+    credential = await signInWithEmailAndPassword(auth, emailFor(username), oldPassword);
+    await updatePassword(credential.user, newPassword);
+    await signOut(auth);
+    showGate();
+    note("Password updated. Sign in with your new password.");
+  } catch (error) {
+    if (credential && auth.currentUser) await signOut(auth);
+    console.error(error);
+    note(authError(error));
+  } finally {
+    authFlow = false;
+    $("reset-submit").disabled = false;
+  }
+};
 $("auth-form").onsubmit = async event => {
   event.preventDefault();
   const username = normalizedName($("auth-username").value);
@@ -214,7 +296,10 @@ function renderFriends() {
     const name = document.createElement("strong");
     name.textContent = `@${person.username}`;
     const status = document.createElement("small");
-    status.textContent = person.online ? "Online" : "Offline";
+    const dot = document.createElement("span");
+    dot.className = `presence-dot ${person.online ? "online" : "offline"}`;
+    dot.setAttribute("aria-hidden", "true");
+    status.append(dot, document.createTextNode(person.online ? "Online" : "Offline"));
     button.append(name, status);
     button.onclick = () => openChat(id);
     return button;
@@ -288,6 +373,7 @@ function openChat(friendId) {
   if (activeChatId === chatId) {
     $("chat").hidden = false;
     $("welcome").hidden = true;
+    receipts();
     return;
   }
   stopChat?.();
@@ -299,7 +385,7 @@ function openChat(friendId) {
   $("chat").hidden = false;
   $("welcome").hidden = true;
   $("chat-heading").textContent = `@${person.username}`;
-  $("chat-presence").textContent = person.online ? (person.typing ? "typing…" : "online") : "offline";
+  setChatPresence(person);
   renderFriends();
   const stops = [
     onValue(r(`chats/${chatId}/messages`), snapshot => {
@@ -316,13 +402,18 @@ function openChat(friendId) {
       renderMessages();
     }, fail),
     onValue(r(`users/${friendId}`), snapshot => {
-      const current = snapshot.val();
-      $("chat-presence").textContent = !current ? "offline"
-        : current.online ? (current.typing ? "typing…" : "online")
-          : current.lastSeen ? `last seen ${new Date(current.lastSeen).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` : "offline";
+      setChatPresence(snapshot.val());
     }, fail)
   ];
   stopChat = () => stops.forEach(stop => stop());
+}
+
+function setChatPresence(person) {
+  const online = Boolean(person && person.online);
+  $("chat-presence-dot").className = `presence-dot ${online ? "online" : "offline"}`;
+  $("chat-presence-text").textContent = !person ? "offline"
+    : online ? (person.typing ? "typing…" : "online")
+      : person.lastSeen ? `last seen ${new Date(person.lastSeen).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` : "offline";
 }
 
 $("back-to-contacts").onclick = () => { $("chat").hidden = true; };
@@ -370,7 +461,7 @@ function onHold(element, action) {
 }
 
 function receipts() {
-  if (!activeChatId || document.hidden) return;
+  if (!activeChatId || document.hidden || $("chat").hidden) return;
   const changes = {};
   for (const [id, message] of Object.entries(messages)) {
     if (message.from === me) continue;
@@ -420,4 +511,14 @@ $("sign-out").onclick = async () => {
     await update(r(`users/${me}`), { online: false, typing: false, lastSeen: serverTimestamp() });
     await signOut(auth);
   } catch (error) { fail(error); }
+};
+
+$("change-password").onclick = async () => {
+  openResetAfterSignOut = true;
+  try {
+    await signOut(auth);
+  } catch (error) {
+    openResetAfterSignOut = false;
+    fail(error);
+  }
 };
